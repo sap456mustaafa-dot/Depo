@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07101f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>JARVIS</title>
+<style>
+:root{color-scheme:dark;--bg:#050b15;--panel:#0b1729;--line:#183b61;--blue:#27a9ff;--muted:#91a9c4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102b49 0%,#07101e 42%,#030711 100%);color:#eaf5ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:680px;margin:auto;padding:28px 18px calc(40px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:26px 0 18px}.orb{width:112px;height:112px;margin:0 auto 18px;border-radius:50%;border:1px solid #42b7ff;box-shadow:0 0 22px #168be988,inset 0 0 24px #168be966;display:grid;place-items:center;background:radial-gradient(circle,#164b78,#08182b 68%);font-size:34px;font-weight:800;letter-spacing:2px;color:#d8f3ff}
+h1{font-size:28px;letter-spacing:7px;margin:0;color:#dff4ff} .sub{color:var(--muted);font-size:13px;margin-top:8px}
+.panel{background:#0a1627dd;border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 10px 30px #0005}
+.status{text-align:center;color:#9fc8e9;font-size:14px;min-height:22px;margin:8px 0 14px}
+button{border:1px solid #268ed0;background:linear-gradient(135deg,#12639b,#0a3154);color:white;border-radius:13px;padding:13px 16px;font-size:15px;font-weight:650}
+button:active{transform:scale(.98)}button.secondary{background:#102238;border-color:#28445f}button.danger{background:#321d2b;border-color:#77405a}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.primary{min-width:155px}
+label{display:block;color:#b9d7ef;font-size:13px;margin:12px 0 7px}input,textarea{width:100%;background:#06101d;border:1px solid #234362;border-radius:11px;color:white;padding:13px;font:inherit;outline:none}textarea{min-height:78px;resize:vertical}
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.row button{white-space:nowrap}
+ul{padding:0;list-style:none;margin:10px 0 0}li{padding:11px 9px;border-top:1px solid #18314a;display:flex;align-items:center;gap:10px}li span{flex:1;overflow-wrap:anywhere}.done{text-decoration:line-through;color:#7890a8}
+.small{font-size:12px;color:#829bb5;line-height:1.5}.foot{text-align:center;color:#6f89a5;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body><main>
+<header><div class="orb">V8</div><h1>JARVIS</h1><div class="sub">KİŞİSEL ASİSTAN • ÖN SÜRÜM</div></header>
+<section class="panel">
+ <div class="status" id="status">Patron, buyurun dinliyorum.</div>
+ <div class="actions"><button class="primary" id="listen">🎙 Sesli komut</button><button class="secondary" id="stop">Durdur</button></div>
+ <p class="small" style="text-align:center">Örnek: “Not al, PUBG için yeni video fikri” veya “Görev ekle, video başlığını hazırla”.</p>
+</section>
+<section class="panel">
+ <strong>Notlar</strong><label for="note">Yeni not</label><textarea id="note" placeholder="Notunu yaz veya sesle doldur..."></textarea>
+ <div class="actions" style="justify-content:flex-end"><button id="saveNote">Notu kaydet</button></div><ul id="notes"></ul>
+</section>
+<section class="panel">
+ <strong>Görevler</strong><label for="task">Yeni görev</label><div class="row"><input id="task" placeholder="Görev yaz..."><button id="addTask">Ekle</button></div><ul id="tasks"></ul>
+</section>
+<section class="panel"><strong>Bağlantı durumu</strong><p class="small">Bu sürüm notları ve görevleri bu cihazın tarayıcısında saklar. Mikrofon özelliği tarayıcı desteğine ve izinlere bağlıdır. Henüz ChatGPT yapay zekâsına, YouTube hesabına veya Windows bilgisayarına bağlı değildir.</p></section>
+<div class="foot">JARVIS • V8 RON WORKSPACE</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const status=$('status');
+let recognition=null;
+const get=(k)=>JSON.parse(localStorage.getItem(k)||'[]');
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function render(){
+ $('notes').innerHTML='';get('j_notes').forEach((n,i)=>{const li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent=n;b.textContent='Sil';b.className='danger secondary';b.onclick=()=>{let a=get('j_notes');a.splice(i,1);put('j_notes',a);render()};li.append(s,b);$('notes').append(li)});
+ $('tasks').innerHTML='';get('j_tasks').forEach((t,i)=>{const li=document.createElement('li'),c=document.createElement('input'),s=document.createElement('span'),b=document.createElement('button');c.type='checkbox';c.checked=t.done;c.onchange=()=>{let a=get('j_tasks');a[i].done=c.checked;put('j_tasks',a);render()};s.textContent=t.text;if(t.done)s.className='done';b.textContent='Sil';b.className='danger secondary';b.onclick=()=>{let a=get('j_tasks');a.splice(i,1);put('j_tasks',a);render()};li.append(c,s,b);$('tasks').append(li)});
+}
+$('saveNote').onclick=()=>{let v=$('note').value.trim();if(!v)return;let a=get('j_notes');a.unshift(v);put('j_notes',a);$('note').value='';render();status.textContent='Not kaydedildi.'};
+$('addTask').onclick=()=>{let v=$('task').value.trim();if(!v)return;let a=get('j_tasks');a.unshift({text:v,done:false});put('j_tasks',a);$('task').value='';render();status.textContent='Görev eklendi.'};
+function handle(text){
+ const t=text.trim();status.textContent='Duydum: '+t;
+ const m=t.match(/(?:not al|not et)[:, ]*(.*)/i);
+ const g=t.match(/(?:görev ekle|hatırlat)[:, ]*(.*)/i);
+ if(m&&m[1]){$('note').value=m[1];status.textContent='Not alanına aktardım. Kaydet düğmesine basabilirsin.'}
+ else if(g&&g[1]){$('task').value=g[1];status.textContent='Görev alanına aktardım. Ekle düğmesine basabilirsin.'}
+}
+$('listen').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){status.textContent='Bu tarayıcı ses tanımayı desteklemiyor. iPhone’da Dikte özelliğini veya destekleyen bir tarayıcıyı deneyin.';return}
+ try{recognition=new SR();recognition.lang='tr-TR';recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>status.textContent='Dinliyorum…';
+ recognition.onresult=e=>handle(e.results[0][0].transcript);
+ recognition.onerror=e=>status.textContent='Mikrofon/ses tanıma hatası: '+e.error+'. Site mikrofon iznini kontrol edin.';
+ recognition.onend=()=>{if(status.textContent==='Dinliyorum…')status.textContent='Dinleme sona erdi.'};
+ recognition.start()}catch(e){status.textContent='Ses başlatılamadı. Sayfayı HTTPS üzerinden açıp mikrofon izni verin.'}
+};
+$('stop').onclick=()=>{if(recognition)recognition.stop();status.textContent='Dinleme durduruldu.'};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script></body></html>
