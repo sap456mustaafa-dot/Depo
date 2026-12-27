@@ -76,4 +76,42 @@ $('listen').onclick=()=>{
 $('stop').onclick=()=>{if(recognition)recognition.stop();status.textContent='Dinleme durduruldu.'};
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
-</script></body></html>
+</script><script>
+
+function jarvisSpeak(message) {
+
+  if (!('speechSynthesis' in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(message);
+
+  voice.lang = 'tr-TR';
+
+  voice.rate = 0.95;
+
+  window.speechSynthesis.speak(voice);
+
+}
+
+const oldHandle = window.handle;
+
+window.handle = function(text) {
+
+  const command = text.toLocaleLowerCase('tr-TR');
+
+  if (command.includes('hazır mısın')) {
+
+    document.getElementById('status').textContent = 'Hazırım patron.';
+
+    jarvisSpeak('Hazırım patron. Buyurun, sizi dinliyorum.');
+
+    return;
+
+  }
+
+  oldHandle(text);
+
+};
+
+const jarvisStatus = new MutationObserver(() => </body></html>
