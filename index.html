@@ -11,107 +11,312 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <title>JARVIS</title>
 <style>
-:root{color-scheme:dark;--bg:#050b15;--panel:#0b1729;--line:#183b61;--blue:#27a9ff;--muted:#91a9c4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102b49 0%,#07101e 42%,#030711 100%);color:#eaf5ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+:root{color-scheme:dark;--line:#183b61;--muted:#91a9c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102b49 0%,#07101e 42%,#030711 100%);color:#eaf5ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 main{max-width:680px;margin:auto;padding:28px 18px calc(40px + env(safe-area-inset-bottom))}
-header{text-align:center;padding:26px 0 18px}.orb{width:112px;height:112px;margin:0 auto 18px;border-radius:50%;border:1px solid #42b7ff;box-shadow:0 0 22px #168be988,inset 0 0 24px #168be966;display:grid;place-items:center;background:radial-gradient(circle,#164b78,#08182b 68%);font-size:34px;font-weight:800;letter-spacing:2px;color:#d8f3ff}
-h1{font-size:28px;letter-spacing:7px;margin:0;color:#dff4ff} .sub{color:var(--muted);font-size:13px;margin-top:8px}
+header{text-align:center;padding:26px 0 18px}
+.orb{width:112px;height:112px;margin:0 auto 18px;border-radius:50%;border:1px solid #42b7ff;box-shadow:0 0 22px #168be988,inset 0 0 24px #168be966;display:grid;place-items:center;background:radial-gradient(circle,#164b78,#08182b 68%);font-size:34px;font-weight:800;letter-spacing:2px;color:#d8f3ff}
+h1{font-size:28px;letter-spacing:7px;margin:0;color:#dff4ff}
+.sub{color:var(--muted);font-size:13px;margin-top:8px}
 .panel{background:#0a1627dd;border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 10px 30px #0005}
 .status{text-align:center;color:#9fc8e9;font-size:14px;min-height:22px;margin:8px 0 14px}
 button{border:1px solid #268ed0;background:linear-gradient(135deg,#12639b,#0a3154);color:white;border-radius:13px;padding:13px 16px;font-size:15px;font-weight:650}
-button:active{transform:scale(.98)}button.secondary{background:#102238;border-color:#28445f}button.danger{background:#321d2b;border-color:#77405a}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.primary{min-width:155px}
-label{display:block;color:#b9d7ef;font-size:13px;margin:12px 0 7px}input,textarea{width:100%;background:#06101d;border:1px solid #234362;border-radius:11px;color:white;padding:13px;font:inherit;outline:none}textarea{min-height:78px;resize:vertical}
-.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.row button{white-space:nowrap}
-ul{padding:0;list-style:none;margin:10px 0 0}li{padding:11px 9px;border-top:1px solid #18314a;display:flex;align-items:center;gap:10px}li span{flex:1;overflow-wrap:anywhere}.done{text-decoration:line-through;color:#7890a8}
-.small{font-size:12px;color:#829bb5;line-height:1.5}.foot{text-align:center;color:#6f89a5;font-size:11px;margin-top:22px}
+button:active{transform:scale(.98)}
+button.secondary{background:#102238;border-color:#28445f}
+button.danger{background:#321d2b;border-color:#77405a}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.primary{min-width:155px}
+label{display:block;color:#b9d7ef;font-size:13px;margin:12px 0 7px}
+input,textarea{width:100%;background:#06101d;border:1px solid #234362;border-radius:11px;color:white;padding:13px;font:inherit;outline:none}
+textarea{min-height:78px;resize:vertical}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.row button{white-space:nowrap}
+ul{padding:0;list-style:none;margin:10px 0 0}
+li{padding:11px 9px;border-top:1px solid #18314a;display:flex;align-items:center;gap:10px}
+li span{flex:1;overflow-wrap:anywhere}
+.done{text-decoration:line-through;color:#7890a8}
+.small{font-size:12px;color:#829bb5;line-height:1.5}
+.foot{text-align:center;color:#6f89a5;font-size:11px;margin-top:22px}
 </style>
 </head>
-<body><main>
-<header><div class="orb">V8</div><h1>JARVIS</h1><div class="sub">KİŞİSEL ASİSTAN • ÖN SÜRÜM</div></header>
+<body>
+<main>
+<header>
+<div class="orb">V8</div>
+<h1>JARVIS</h1>
+<div class="sub">KİŞİSEL ASİSTAN • ÖN SÜRÜM</div>
+</header>
+
 <section class="panel">
- <div class="status" id="status">Patron, buyurun dinliyorum.</div>
- <div class="actions"><button class="primary" id="listen">🎙 Sesli komut</button><button class="secondary" id="stop">Durdur</button></div>
- <p class="small" style="text-align:center">Örnek: “Not al, PUBG için yeni video fikri” veya “Görev ekle, video başlığını hazırla”.</p>
+<div class="status" id="status">Patron, buyurun dinliyorum.</div>
+<div class="actions">
+<button class="primary" id="listen">🎙 Sesli komut</button>
+<button class="secondary" id="testVoice">🔊 Ses testi</button>
+<button class="secondary" id="stop">Durdur</button>
+</div>
+<p class="small" style="text-align:center">
+Örnek: “Jarvis hazır mısın?”, “Not al PUBG video fikri” veya “Görev ekle video başlığını hazırla”.
+</p>
 </section>
+
 <section class="panel">
- <strong>Notlar</strong><label for="note">Yeni not</label><textarea id="note" placeholder="Notunu yaz veya sesle doldur..."></textarea>
- <div class="actions" style="justify-content:flex-end"><button id="saveNote">Notu kaydet</button></div><ul id="notes"></ul>
+<strong>Notlar</strong>
+<label for="note">Yeni not</label>
+<textarea id="note" placeholder="Notunu yaz veya sesle doldur..."></textarea>
+<div class="actions" style="justify-content:flex-end">
+<button id="saveNote">Notu kaydet</button>
+</div>
+<ul id="notes"></ul>
 </section>
+
 <section class="panel">
- <strong>Görevler</strong><label for="task">Yeni görev</label><div class="row"><input id="task" placeholder="Görev yaz..."><button id="addTask">Ekle</button></div><ul id="tasks"></ul>
+<strong>Görevler</strong>
+<label for="task">Yeni görev</label>
+<div class="row">
+<input id="task" placeholder="Görev yaz...">
+<button id="addTask">Ekle</button>
+</div>
+<ul id="tasks"></ul>
 </section>
-<section class="panel"><strong>Bağlantı durumu</strong><p class="small">Bu sürüm notları ve görevleri bu cihazın tarayıcısında saklar. Mikrofon özelliği tarayıcı desteğine ve izinlere bağlıdır. Henüz ChatGPT yapay zekâsına, YouTube hesabına veya Windows bilgisayarına bağlı değildir.</p></section>
+
+<section class="panel">
+<strong>Bağlantı durumu</strong>
+<p class="small">
+Bu sürüm notları ve görevleri bu cihazın tarayıcısında saklar.
+Ses tanıma ve sesli cevap tarayıcı desteğine bağlıdır.
+Henüz ChatGPT yapay zekâsına, YouTube hesabına veya Windows bilgisayarına bağlı değildir.
+</p>
+</section>
+
 <div class="foot">JARVIS • V8 RON WORKSPACE</div>
 </main>
+
 <script>
-const $=id=>document.getElementById(id);
-const status=$('status');
-let recognition=null;
-const get=(k)=>JSON.parse(localStorage.getItem(k)||'[]');
-const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-function render(){
- $('notes').innerHTML='';get('j_notes').forEach((n,i)=>{const li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent=n;b.textContent='Sil';b.className='danger secondary';b.onclick=()=>{let a=get('j_notes');a.splice(i,1);put('j_notes',a);render()};li.append(s,b);$('notes').append(li)});
- $('tasks').innerHTML='';get('j_tasks').forEach((t,i)=>{const li=document.createElement('li'),c=document.createElement('input'),s=document.createElement('span'),b=document.createElement('button');c.type='checkbox';c.checked=t.done;c.onchange=()=>{let a=get('j_tasks');a[i].done=c.checked;put('j_tasks',a);render()};s.textContent=t.text;if(t.done)s.className='done';b.textContent='Sil';b.className='danger secondary';b.onclick=()=>{let a=get('j_tasks');a.splice(i,1);put('j_tasks',a);render()};li.append(c,s,b);$('tasks').append(li)});
-}
-$('saveNote').onclick=()=>{let v=$('note').value.trim();if(!v)return;let a=get('j_notes');a.unshift(v);put('j_notes',a);$('note').value='';render();status.textContent='Not kaydedildi.'};
-$('addTask').onclick=()=>{let v=$('task').value.trim();if(!v)return;let a=get('j_tasks');a.unshift({text:v,done:false});put('j_tasks',a);$('task').value='';render();status.textContent='Görev eklendi.'};
-function handle(text){
- const t=text.trim();status.textContent='Duydum: '+t;
- const m=t.match(/(?:not al|not et)[:, ]*(.*)/i);
- const g=t.match(/(?:görev ekle|hatırlat)[:, ]*(.*)/i);
- if(m&&m[1]){$('note').value=m[1];status.textContent='Not alanına aktardım. Kaydet düğmesine basabilirsin.'}
- else if(g&&g[1]){$('task').value=g[1];status.textContent='Görev alanına aktardım. Ekle düğmesine basabilirsin.'}
-}
-$('listen').onclick=()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){status.textContent='Bu tarayıcı ses tanımayı desteklemiyor. iPhone’da Dikte özelliğini veya destekleyen bir tarayıcıyı deneyin.';return}
- try{recognition=new SR();recognition.lang='tr-TR';recognition.interimResults=false;recognition.maxAlternatives=1;
- recognition.onstart=()=>status.textContent='Dinliyorum…';
- recognition.onresult=e=>handle(e.results[0][0].transcript);
- recognition.onerror=e=>status.textContent='Mikrofon/ses tanıma hatası: '+e.error+'. Site mikrofon iznini kontrol edin.';
- recognition.onend=()=>{if(status.textContent==='Dinliyorum…')status.textContent='Dinleme sona erdi.'};
- recognition.start()}catch(e){status.textContent='Ses başlatılamadı. Sayfayı HTTPS üzerinden açıp mikrofon izni verin.'}
-};
-$('stop').onclick=()=>{if(recognition)recognition.stop();status.textContent='Dinleme durduruldu.'};
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();
-</script><script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let recognition = null;
 
-function jarvisSpeak(message) {
+const get = key => JSON.parse(localStorage.getItem(key) || '[]');
+const put = (key,value) => localStorage.setItem(key,JSON.stringify(value));
 
-  if (!('speechSynthesis' in window)) return;
+function speak(message) {
+  if (!('speechSynthesis' in window)) {
+    status.textContent = 'Bu tarayıcı sesli yanıtı desteklemiyor.';
+    return;
+  }
 
   window.speechSynthesis.cancel();
 
   const voice = new SpeechSynthesisUtterance(message);
-
   voice.lang = 'tr-TR';
-
   voice.rate = 0.95;
+  voice.pitch = 1;
+  voice.volume = 1;
 
   window.speechSynthesis.speak(voice);
-
 }
 
-const oldHandle = window.handle;
+function render() {
+  $('notes').innerHTML = '';
 
-window.handle = function(text) {
+  get('j_notes').forEach((n,i) => {
+    const li = document.createElement('li');
+    const s = document.createElement('span');
+    const b = document.createElement('button');
 
-  const command = text.toLocaleLowerCase('tr-TR');
+    s.textContent = n;
+    b.textContent = 'Sil';
+    b.className = 'danger secondary';
 
-  if (command.includes('hazır mısın')) {
+    b.onclick = () => {
+      let a = get('j_notes');
+      a.splice(i,1);
+      put('j_notes',a);
+      render();
+      speak('Not silindi patron.');
+    };
 
-    document.getElementById('status').textContent = 'Hazırım patron.';
+    li.append(s,b);
+    $('notes').append(li);
+  });
 
-    jarvisSpeak('Hazırım patron. Buyurun, sizi dinliyorum.');
+  $('tasks').innerHTML = '';
 
+  get('j_tasks').forEach((t,i) => {
+    const li = document.createElement('li');
+    const c = document.createElement('input');
+    const s = document.createElement('span');
+    const b = document.createElement('button');
+
+    c.type = 'checkbox';
+    c.checked = t.done;
+
+    c.onchange = () => {
+      let a = get('j_tasks');
+      a[i].done = c.checked;
+      put('j_tasks',a);
+      render();
+      speak(c.checked ? 'Görev tamamlandı patron.' : 'Görev yeniden açıldı.');
+    };
+
+    s.textContent = t.text;
+    if (t.done) s.className = 'done';
+
+    b.textContent = 'Sil';
+    b.className = 'danger secondary';
+
+    b.onclick = () => {
+      let a = get('j_tasks');
+      a.splice(i,1);
+      put('j_tasks',a);
+      render();
+      speak('Görev silindi patron.');
+    };
+
+    li.append(c,s,b);
+    $('tasks').append(li);
+  });
+}
+
+$('saveNote').onclick = () => {
+  let v = $('note').value.trim();
+  if (!v) {
+    status.textContent = 'Önce bir not yaz patron.';
+    speak('Önce notunuzu yazmalısınız patron.');
     return;
-
   }
 
-  oldHandle(text);
-
+  let a = get('j_notes');
+  a.unshift(v);
+  put('j_notes',a);
+  $('note').value = '';
+  render();
+  status.textContent = 'Not kaydedildi.';
+  speak('Notunuzu kaydettim patron.');
 };
 
-const jarvisStatus = new MutationObserver(() => </body></html>
+$('addTask').onclick = () => {
+  let v = $('task').value.trim();
+  if (!v) {
+    status.textContent = 'Önce bir görev yaz patron.';
+    speak('Önce görevinizi yazmalısınız patron.');
+    return;
+  }
+
+  let a = get('j_tasks');
+  a.unshift({text:v,done:false});
+  put('j_tasks',a);
+  $('task').value = '';
+  render();
+  status.textContent = 'Görev eklendi.';
+  speak('Görevinizi ekledim patron.');
+};
+
+function handle(text) {
+  const t = text.trim();
+  const command = t.toLocaleLowerCase('tr-TR');
+
+  status.textContent = 'Duydum: ' + t;
+
+  if (command.includes('hazır mısın') ||
+      command.includes('hazır mısın jarvis')) {
+    status.textContent = 'Hazırım patron.';
+    speak('Hazırım patron. Buyurun, sizi dinliyorum.');
+    return;
+  }
+
+  if (command.includes('merhaba') ||
+      command.includes('selam')) {
+    status.textContent = 'Merhaba patron.';
+    speak('Merhaba patron. Size nasıl yardımcı olabilirim?');
+    return;
+  }
+
+  if (command.includes('not al') ||
+      command.includes('not et')) {
+    const m = t.match(/(?:not al|not et)[,: ]*(.*)/i);
+    if (m && m[1].trim()) {
+      $('note').value = m[1].trim();
+      status.textContent = 'Not alanına aktardım.';
+      speak('Notunuzu hazırladım patron. Kaydetmek için notu kaydet düğmesine basın.');
+      return;
+    }
+  }
+
+  if (command.includes('görev ekle') ||
+      command.includes('hatırlat')) {
+    const g = t.match(/(?:görev ekle|hatırlat)[,: ]*(.*)/i);
+    if (g && g[1].trim()) {
+      $('task').value = g[1].trim();
+      status.textContent = 'Görev alanına aktardım.';
+      speak('Görevinizi hazırladım patron. Eklemek için ekle düğmesine basın.');
+      return;
+    }
+  }
+
+  status.textContent = 'Komutunuzu duydum patron.';
+  speak('Komutunuzu duydum patron. Şu an bu sürümde not ve görev işlemlerini yapabiliyorum.');
+}
+
+$('listen').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SR) {
+    status.textContent = 'Bu tarayıcı ses tanımayı desteklemiyor.';
+    speak('Ses tanıma bu tarayıcıda desteklenmiyor.');
+    return;
+  }
+
+  try {
+    recognition = new SR();
+    recognition.lang = 'tr-TR';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      status.textContent = 'Dinliyorum patron…';
+    };
+
+    recognition.onresult = e => {
+      handle(e.results[0][0].transcript);
+    };
+
+    recognition.onerror = e => {
+      status.textContent = 'Ses tanıma hatası: ' + e.error;
+    };
+
+    recognition.onend = () => {
+      if (status.textContent === 'Dinliyorum patron…') {
+        status.textContent = 'Dinleme sona erdi.';
+      }
+    };
+
+    recognition.start();
+  } catch(e) {
+    status.textContent = 'Ses başlatılamadı. Sayfayı yenileyin.';
+  }
+};
+
+$('testVoice').onclick = () => {
+  status.textContent = 'Ses testi yapılıyor…';
+  speak('Merhaba patron. JARVIS ses sistemi hazır.');
+};
+
+$('stop').onclick = () => {
+  if (recognition) recognition.stop();
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  status.textContent = 'Dinleme ve konuşma durduruldu.';
+};
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+render();
+</script>
+</body>
+</html>
